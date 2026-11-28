@@ -7,14 +7,7 @@ const characters = [
 "أستا","يونو","ناتسو دراغنيل","إرزا سكارليت","لايت ياغامي"
 ];
 
-module.exports = {
-  name: "كت",
-  aliases: [],
-  description: "فعالية الكتابة",
-  category: "games",
-  async execute(sock, msg, args, context) {
-    const { reply } = context;
-    const text = characters[Math.floor(Math.random() * characters.length)];
-    await reply(`✍️ *لقد بدأت فعالية الكتابة!*\n\n📝 اكتب اسم هذه الشخصية كما هو تماما:\n\n> ${text}\n\n🏆 من يكتبها أولا وبشكل صحيح هو الفائز!`);
-  }
-};
+module.exports = async (sock, m, args, from) => {
+  const text = characters[Math.floor(Math.random() * characters.length)];
+  await sock.sendMessage(from, { text: `✍️ *لقد بدأت فعالية الكتابة!*\n\n📝 اكتب اسم هذه الشخصية كما هو تماما:\n\n> ${text}\n\n🏆 من يكتبها أولا وبشكل صحيح هو الفائز!` }, { quoted: m });
+}
