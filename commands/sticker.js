@@ -1,19 +1,11 @@
-module.exports = {
-  name: "sticker",
-  aliases: ["s"],
-  description: "تحويل الصورة إلى ملصق",
-  category: "general",
-  async execute(sock, msg, args, context) {
-    const { from, reply } = context;
-    try {
-      const quoted = msg.message?.extendedTextMessage?.contextInfo?.quotedMessage;
-      const imgMsg = msg.message?.imageMessage || quoted?.imageMessage;
-      if (!imgMsg) return reply("❌ يرجى إرسال صورة وكتابة *.sticker* عليها، أو الرد على صورة بالأمر *.sticker*");
-
-      const buffer = await sock.downloadMediaMessage({ message: { imageMessage: imgMsg } });
-      await sock.sendMessage(from, { sticker: buffer }, { quoted: msg });
-    } catch (e) {
-      reply("❌ لم أستطع تحويل الصورة إلى ملصق، يرجى المحاولة بصورة أخرى");
-    }
+module.exports = async (sock, m, args, from) => {
+  try {
+    const quoted = m.message?.extendedTextMessage?.contextInfo?.quotedMessage;
+    const imgMsg = m.message?.imageMessage || quoted?.imageMessage;
+    if (!imgMsg) return sock.sendMessage(from, { text: "❌ يرجى إرسال صورة وكتابة *.sticker* عليها، أو الرد على صورة بالأمر *.sticker*" }, { quoted: m });
+    const buffer = await sock.downloadMediaMessage({ message: { imageMessage: imgMsg } });
+    await sock.sendMessage(from, { sticker: buffer }, { quoted: m });
+  } catch (e) {
+    await sock.sendMessage(from, { text: "❌ لم أستطع تحويل الصورة إلى ملصق" }, { quoted: m });
   }
-};
+}
