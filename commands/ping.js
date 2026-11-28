@@ -1,13 +1,6 @@
-module.exports = {
-  name: "ping",
-  aliases: ["p"],
-  description: "قياس سرعة البوت",
-  category: "general",
-  async execute(sock, msg, args, context) {
-    const { reply } = context;
-    const start = Date.now();
-    await reply("🏓 جارٍ قياس سرعة الاستجابة...");
-    const speed = Date.now() - start;
-    await reply(`🏓 *تم القياس بنجاح!*\n⚡ سرعة الاستجابة: ${speed}ms\n✅ البوت يعمل بشكل ممتاز`);
-  }
-};
+module.exports = async (sock, m, args, from) => {
+  const start = Date.now();
+  await sock.sendMessage(from, { text: "🏓 جارٍ قياس سرعة الاستجابة..." }, { quoted: m });
+  const speed = Date.now() - start;
+  await sock.sendMessage(from, { text: `🏓 *تم القياس بنجاح!*\n⚡ سرعة الاستجابة: ${speed}ms\n✅ البوت يعمل بشكل ممتاز` }, { quoted: m });
+}
